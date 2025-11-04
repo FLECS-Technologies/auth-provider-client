@@ -50,10 +50,10 @@ export interface SuperAdmin {
 }
 
 /**
- * RestAuthMetaApi - axios parameter creator
+ * ExperimentalApi - axios parameter creator
  * @export
  */
-export const RestAuthMetaApiAxiosParamCreator = function (configuration?: Configuration) {
+export const ExperimentalApiAxiosParamCreator = function (configuration?: Configuration) {
     return {
         /**
          * 
@@ -121,103 +121,6 @@ export const RestAuthMetaApiAxiosParamCreator = function (configuration?: Config
                 options: localVarRequestOptions,
             };
         },
-    }
-};
-
-/**
- * RestAuthMetaApi - functional programming interface
- * @export
- */
-export const RestAuthMetaApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = RestAuthMetaApiAxiosParamCreator(configuration)
-    return {
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getIssuer(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getIssuer(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RestAuthMetaApi.getIssuer']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async getJwk(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.getJwk(options);
-            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RestAuthMetaApi.getJwk']?.[localVarOperationServerIndex]?.url;
-            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
-        },
-    }
-};
-
-/**
- * RestAuthMetaApi - factory interface
- * @export
- */
-export const RestAuthMetaApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = RestAuthMetaApiFp(configuration)
-    return {
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getIssuer(options?: RawAxiosRequestConfig): AxiosPromise<string> {
-            return localVarFp.getIssuer(options).then((request) => request(axios, basePath));
-        },
-        /**
-         * 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        getJwk(options?: RawAxiosRequestConfig): AxiosPromise<any> {
-            return localVarFp.getJwk(options).then((request) => request(axios, basePath));
-        },
-    };
-};
-
-/**
- * RestAuthMetaApi - object-oriented interface
- * @export
- * @class RestAuthMetaApi
- * @extends {BaseAPI}
- */
-export class RestAuthMetaApi extends BaseAPI {
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof RestAuthMetaApi
-     */
-    public getIssuer(options?: RawAxiosRequestConfig) {
-        return RestAuthMetaApiFp(this.configuration).getIssuer(options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof RestAuthMetaApi
-     */
-    public getJwk(options?: RawAxiosRequestConfig) {
-        return RestAuthMetaApiFp(this.configuration).getJwk(options).then((request) => request(this.axios, this.basePath));
-    }
-}
-
-
-
-/**
- * RestUsersApi - axios parameter creator
- * @export
- */
-export const RestUsersApiAxiosParamCreator = function (configuration?: Configuration) {
-    return {
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -294,12 +197,34 @@ export const RestUsersApiAxiosParamCreator = function (configuration?: Configura
 };
 
 /**
- * RestUsersApi - functional programming interface
+ * ExperimentalApi - functional programming interface
  * @export
  */
-export const RestUsersApiFp = function(configuration?: Configuration) {
-    const localVarAxiosParamCreator = RestUsersApiAxiosParamCreator(configuration)
+export const ExperimentalApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = ExperimentalApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getIssuer(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<string>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getIssuer(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExperimentalApi.getIssuer']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async getJwk(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<any>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.getJwk(options);
+            const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
+            const localVarOperationServerBasePath = operationServerMap['ExperimentalApi.getJwk']?.[localVarOperationServerIndex]?.url;
+            return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
+        },
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -308,7 +233,7 @@ export const RestUsersApiFp = function(configuration?: Configuration) {
         async getSuperAdmin(options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.getSuperAdmin(options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RestUsersApi.getSuperAdmin']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['ExperimentalApi.getSuperAdmin']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
         /**
@@ -320,19 +245,35 @@ export const RestUsersApiFp = function(configuration?: Configuration) {
         async postSuperAdmin(superAdmin: SuperAdmin, options?: RawAxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<void>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.postSuperAdmin(superAdmin, options);
             const localVarOperationServerIndex = configuration?.serverIndex ?? 0;
-            const localVarOperationServerBasePath = operationServerMap['RestUsersApi.postSuperAdmin']?.[localVarOperationServerIndex]?.url;
+            const localVarOperationServerBasePath = operationServerMap['ExperimentalApi.postSuperAdmin']?.[localVarOperationServerIndex]?.url;
             return (axios, basePath) => createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration)(axios, localVarOperationServerBasePath || basePath);
         },
     }
 };
 
 /**
- * RestUsersApi - factory interface
+ * ExperimentalApi - factory interface
  * @export
  */
-export const RestUsersApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
-    const localVarFp = RestUsersApiFp(configuration)
+export const ExperimentalApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = ExperimentalApiFp(configuration)
     return {
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getIssuer(options?: RawAxiosRequestConfig): AxiosPromise<string> {
+            return localVarFp.getIssuer(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        getJwk(options?: RawAxiosRequestConfig): AxiosPromise<any> {
+            return localVarFp.getJwk(options).then((request) => request(axios, basePath));
+        },
         /**
          * 
          * @param {*} [options] Override http request option.
@@ -354,20 +295,40 @@ export const RestUsersApiFactory = function (configuration?: Configuration, base
 };
 
 /**
- * RestUsersApi - object-oriented interface
+ * ExperimentalApi - object-oriented interface
  * @export
- * @class RestUsersApi
+ * @class ExperimentalApi
  * @extends {BaseAPI}
  */
-export class RestUsersApi extends BaseAPI {
+export class ExperimentalApi extends BaseAPI {
     /**
      * 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof RestUsersApi
+     * @memberof ExperimentalApi
+     */
+    public getIssuer(options?: RawAxiosRequestConfig) {
+        return ExperimentalApiFp(this.configuration).getIssuer(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ExperimentalApi
+     */
+    public getJwk(options?: RawAxiosRequestConfig) {
+        return ExperimentalApiFp(this.configuration).getJwk(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof ExperimentalApi
      */
     public getSuperAdmin(options?: RawAxiosRequestConfig) {
-        return RestUsersApiFp(this.configuration).getSuperAdmin(options).then((request) => request(this.axios, this.basePath));
+        return ExperimentalApiFp(this.configuration).getSuperAdmin(options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -375,10 +336,10 @@ export class RestUsersApi extends BaseAPI {
      * @param {SuperAdmin} superAdmin The super admin that should be set
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
-     * @memberof RestUsersApi
+     * @memberof ExperimentalApi
      */
     public postSuperAdmin(superAdmin: SuperAdmin, options?: RawAxiosRequestConfig) {
-        return RestUsersApiFp(this.configuration).postSuperAdmin(superAdmin, options).then((request) => request(this.axios, this.basePath));
+        return ExperimentalApiFp(this.configuration).postSuperAdmin(superAdmin, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
