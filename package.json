@@ -1,0 +1,25 @@
+{
+    "name": "@flecs/auth-provider-client-ts",
+    "version": "1.0.0",
+    "description": "Auth provider client for TypeScript project",
+    "main": "src/index.js",
+    "types": "src/index.d.ts",
+    "files": ["src"],
+    "scripts": {
+      "generate:client": "openapi-generator-cli generate -i https://raw.githubusercontent.com/FLECS-Technologies/apps-tech.flecs.fence/refs/heads/wip/app/backend/api-spec.yaml -g typescript-axios -o ./src",
+      "build": "tsc"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+      "axios": "^1.10.0"
+    },
+    "devDependencies": {
+      "@openapitools/openapi-generator-cli": "^2.18.4",
+      "jest": "^29.0.0",
+      "typescript": "^5.0.0"
+    },
+    "packageManager": "pnpm@10.12.3"
+}
+
